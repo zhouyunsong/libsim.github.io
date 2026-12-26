@@ -4,15 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffb7a3">
-  <meta name="description" content="汪想把和咪的三年写成一篇论文。帮他定题、写稿、投稿，再过小啵的审稿关。">
-  <title>恋爱论文模拟器 · For Siyi</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>一封密信</title>
   <link rel="icon" href="assets/heart.png" type="image/png">
-  <link rel="preload" href="assets/title.png" as="image">
-  <link rel="preload" href="assets/cast/duo.webp" as="image">
-  <link rel="preload" href="assets/fonts/fusion.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="scene.css">
-  <link rel="stylesheet" href="game.css">
-  <script defer src="game.js"></script>
+  <link rel="preload" href="assets/fonts/fusion.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="scene.css?v=2">
+  <link rel="stylesheet" href="gate.css?v=974ab1b82d6625">
+  <script type="module" src="gate.js?v=974ab1b82d6625"></script>
 </head>
 <body>
   <div id="app">
@@ -35,49 +34,27 @@
         <img class="notes" src="assets/notes.png" alt="">
       </div>
     </div>
-    <header>
-      <div class="lives" aria-label="三周年">
-        <img alt="" src="assets/heart.png"><img alt="" src="assets/heart.png"><img alt="" src="assets/heart.png">
-      </div>
-      <button class="icon-button home-only-game" aria-label="返回封面" title="返回封面" data-action="home">
-        <svg viewBox="0 0 18 18"><path d="M8 1h2v2h2v2h2v2h2v2h1v2h-3v6h-4v-5H8v5H4v-6H1V9h1V7h2V5h2V3h2z"/></svg>
-      </button>
-      <div class="tools">
-        <button class="icon-button" id="sound" aria-label="关闭音效" title="音效" aria-pressed="true" data-action="sound">
-          <svg viewBox="0 0 18 18"><path d="M1 6h4V4h2V2h2v14H7v-2H5v-2H1z"/><path class="waves" d="M11 5h2v2h1v4h-1v2h-2v-2h1V7h-1zM13 1h2v2h1v2h1v8h-1v2h-1v2h-2v-2h1v-2h1V5h-1V3h-1z"/><path class="mute" d="M11 6h2v2h2V6h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2V8h-2z"/></svg>
-        </button>
-        <button class="icon-button" title="游戏说明" aria-label="游戏说明" data-action="help">?</button>
-      </div>
-    </header>
-    <main id="cover">
-      <div class="mast">
-        <div class="kicker"><i></i>3RD ANNIVERSARY<i></i></div>
-        <h1><img src="assets/title.png" alt="恋爱论文模拟器"></h1>
-        <div class="subtitle" lang="en">LOVE PAPER SIMULATOR</div>
-      </div>
-      <div class="actors">
-        <span class="actor-shadow"></span>
-        <img class="duo" src="assets/cast/duo.webp" alt="咪指着笔记本电脑，陪汪一起写论文">
-        <img class="float-heart" src="assets/heart.png" alt="">
-        <button id="bo" aria-label="摸摸小啵" data-action="pet"><img src="assets/cast/bo.webp" alt="小啵"></button>
-        <span class="meow" role="status"></span>
-        <i class="twinkle t1"></i><i class="twinkle t2"></i><i class="twinkle t3"></i>
-      </div>
-      <div class="start-zone">
-        <button class="primary start" data-action="start"><i class="play"></i><span>开始游戏</span></button>
-        <div class="dedication">YUNSONG <img src="assets/heart.png" alt="与"> SIYI</div>
-      </div>
+    <main id="gate">
+      <form id="lock" autocomplete="off" novalidate>
+        <div class="post" aria-hidden="true">
+          <img class="wing left" src="assets/wing.png" alt="">
+          <img class="wing right" src="assets/wing.png" alt="">
+          <img class="mail" src="assets/secret.png" alt="">
+          <i class="twinkle t1"></i><i class="twinkle t2"></i><i class="twinkle t3"></i>
+        </div>
+        <div class="air-stripe"></div>
+        <div class="kicker"><i></i>SECRET LETTER<i></i></div>
+        <h1>你有一封密信</h1>
+        <label for="pin" id="prompt">输入六位数字密码</label>
+        <div class="digits">
+          <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" enterkeyhint="go" aria-describedby="message" required>
+          <div id="slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div id="message" role="status" aria-live="polite"></div>
+        <button type="submit" class="primary"><svg viewBox="0 0 18 12" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 1H8V3H10V5H18V10H16V8H14V10H12V7H10V9H8V11H2V9H0V3H2ZM3 4V8H7V4Z"/></svg><span>解锁信件</span></button>
+        <noscript>请启用 JavaScript 后再打开这封信。</noscript>
+      </form>
     </main>
-    <main id="play" hidden>
-      <div class="window" id="window">
-        <ol class="steps" aria-label="投稿进度"></ol>
-        <section id="stage" aria-labelledby="stage-title"></section>
-      </div>
-    </main>
-    <dialog id="modal" aria-labelledby="modal-title"></dialog>
-    <div id="effects" aria-hidden="true"></div>
-    <span id="announce" role="status" class="visually-hidden"></span>
-    <noscript>请启用 JavaScript 后再开始游戏。</noscript>
   </div>
 </body>
 </html>

@@ -1,5 +1,5 @@
 @font-face{font-family:Jersey;src:url(assets/fonts/Jersey10.ttf) format("truetype");font-display:swap}
-@font-face{font-family:Fusion;src:url(assets/fonts/fusion.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fusion;src:url(assets/fonts/fusion.woff2?v=2) format("woff2");font-display:swap}
 :root {
   --ink:#502d46;--shadow:#874558;--paper:#fff5d9;--cream:#fffce9;
   --coral:#ff8790;--ruby:#c14a63;--plum:#62405a;
